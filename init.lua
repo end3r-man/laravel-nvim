@@ -20,11 +20,11 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 
 	-- Lazy Config
+	require("config.nvim_utility"),
 	require("config.nvim_cmp"),
 	require("config.nvim_conform"),
 	require("config.nvim_laravel"),
 	require("config.nvim_tailwind"),
-	require("config.nvim_utility"),
 	require("config.nvim_treesitter"),
 	require("config.nvim_laravel"),
 	require("config.nvim_precognition"),

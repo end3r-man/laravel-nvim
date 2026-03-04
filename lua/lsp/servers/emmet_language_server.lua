@@ -12,14 +12,10 @@ return {
 		"pug",
 		"blade",
 		"vue",
-		"javascriptreact",
-		"typescriptreact",
-		"svelte",
 	},
 	init_options = {
 		includeLanguages = {
-			javascript = "javascriptreact",
-			typescript = "typescriptreact",
+			blade = "html",
 		},
 		excludeLanguages = {},
 		extensionsPath = {},

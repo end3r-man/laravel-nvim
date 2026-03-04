@@ -1,13 +1,6 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
 	build = ":TSUpdate",
-	lazy = false, -- load on startup
-	init = function(plugin)
-		-- Ensure the plugin's runtime files are available before config runs
-		require("lazy.core.loader").add_to_rtp(plugin)
-		-- Preload custom query predicates, useful for dependent plugins
-		require("nvim-treesitter.query_predicates")
-	end,
 	opts = {
 		ensure_installed = {
 			"bash",
@@ -25,14 +18,14 @@ return {
 			"php",
 			"vue",
 			"typescript",
+			"c",
 		},
-		auto_install = true,
+		auto_install = false,
 		highlight = { enable = true },
 		indent = { enable = true },
 	},
 	config = function(_, opts)
-		require("nvim-treesitter.configs").setup(opts)
-
+		-- require("nvim-treesitter.configs").setup(opts)
 		vim.filetype.add({
 			pattern = {
 				[".*%.blade%.php"] = "blade",

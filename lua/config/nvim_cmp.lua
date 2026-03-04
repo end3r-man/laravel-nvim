@@ -28,7 +28,7 @@ return {
 
 		luasnip.config.setup({
 			history = true, -- Keep track of previously used snippets
-			updateevents = "TextChanged,TextChangedI", -- Update snippets on text change
+			updateevents = "InsertLeave", -- Update snippets on text change
 		})
 
 		-- Extend filetypes for LuaSnip
@@ -123,7 +123,7 @@ return {
 			formatting = {
 				fields = { "kind", "abbr", "menu" },
 				format = function(entry, vim_item)
-					vim_item.kind = string.format("%s", kind_icons[vim_item.kind])
+					vim_item.kind = string.format("%s", kind_icons[vim_item.kind] or "󰚗")
 					vim_item.menu = ({
 						nvim_lsp = "[LSP]",
 						luasnip = "[Snippet]",
