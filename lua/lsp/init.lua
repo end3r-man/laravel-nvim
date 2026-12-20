@@ -6,8 +6,11 @@ return {
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 	},
 	config = function()
-		-- Setup blade filetype detection
+		-- Setup blade/gotmpl filetype detection
 		vim.filetype.add({
+			extension = {
+				gotmpl = "gotmpl",
+			},
 			pattern = {
 				[".*%.blade%.php"] = "blade",
 			},
@@ -37,7 +40,6 @@ return {
 				map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
 				map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
 				map("K", vim.lsp.buf.hover, "Show hover")
-				map("<leader>d", vim.diagnostic.open_float, "Show [D]iagnostics")
 			end,
 		})
 
@@ -64,6 +66,8 @@ return {
 			"blade-formatter", -- Blade
 			"php-cs-fixer", -- PHP
 			"pint", -- Laravel PHP
+			"goimports", -- Go
+			"gofumpt", -- Go
 		})
 
 		require("mason-tool-installer").setup({

@@ -1,6 +1,6 @@
 return {
 	cmd = { "phpactor", "language-server" },
-	root_markers = { "composer.json", ".git" },
+	root_markers = { "composer.json", ".git", ".phpactor.json", ".phpactor.yml" },
 	filetypes = { "php", "blade" },
 	init_options = {
 		["language_server.diagnostics_on_update"] = false,

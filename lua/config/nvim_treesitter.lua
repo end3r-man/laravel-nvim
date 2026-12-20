@@ -1,8 +1,10 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
 	build = ":TSUpdate",
-	opts = {
-		ensure_installed = {
+	lazy = false,
+	config = function()
+		require("nvim-treesitter").install({
 			"bash",
 			"blade",
 			"html",
@@ -14,22 +16,21 @@ return {
 			"query",
 			"regex",
 			"vim",
+			"go",
 			"yaml",
 			"php",
 			"vue",
 			"typescript",
+			"svelte",
 			"c",
-		},
-		auto_install = false,
-		highlight = { enable = true },
-		indent = { enable = true },
-	},
-	config = function(_, opts)
-		-- require("nvim-treesitter.configs").setup(opts)
-		vim.filetype.add({
-			pattern = {
-				[".*%.blade%.php"] = "blade",
-			},
+		})
+
+		vim.api.nvim_create_autocmd("FileType", {
+			callback = function(args)
+				if pcall(vim.treesitter.start, args.buf) then
+					vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end
+			end,
 		})
 	end,
 }

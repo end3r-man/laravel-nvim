@@ -1,4 +1,5 @@
 vim.wo.number = true
+vim.g.have_nerd_font = true
 vim.o.relativenumber = true
 vim.o.clipboard = "unnamedplus"
 vim.o.wrap = false

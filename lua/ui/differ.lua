@@ -6,6 +6,5 @@ return {
 		"DiffviewToggleFiles",
 		"DiffviewFocusFiles",
 		"DiffviewFileHistory",
-		"DiffviewFileHistory %",
 	},
 }

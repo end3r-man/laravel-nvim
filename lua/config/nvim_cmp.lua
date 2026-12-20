@@ -3,14 +3,12 @@ return {
 	"hrsh7th/nvim-cmp",
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
-		-- Snippet Engine & its associated nvim-cmp source
 		{
 			"L3MON4D3/LuaSnip",
 			dependencies = {
 				{
 					"rafamadriz/friendly-snippets",
 					config = function()
-						-- Load snippets from friendly-snippets
 						require("luasnip.loaders.from_vscode").lazy_load()
 					end,
 				},
@@ -130,9 +128,25 @@ return {
 						buffer = "[Buffer]",
 						path = "[Path]",
 					})[entry.source.name]
+
+					local ok, colorizer = pcall(require, "tailwindcss-colorizer-cmp")
+					if ok then
+						vim_item = colorizer.formatter(entry, vim_item)
+					end
+
 					return vim_item
 				end,
 			},
+		})
+
+		cmp.setup.cmdline("/", {
+			mapping = cmp.mapping.preset.cmdline(),
+			sources = { { name = "buffer" } },
+		})
+
+		cmp.setup.cmdline(":", {
+			mapping = cmp.mapping.preset.cmdline(),
+			sources = { { name = "cmdline" } },
 		})
 	end,
 }

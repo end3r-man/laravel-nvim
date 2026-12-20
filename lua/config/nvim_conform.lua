@@ -11,7 +11,7 @@ return {
 				function()
 					require("conform").format({
 						async = true,
-						lsp_fallback = true,
+						lsp_format = "fallback",
 						timeout_ms = 5000,
 					})
 				end,
@@ -30,35 +30,21 @@ return {
 				json = { "prettierd", "jq", stop_after_first = true },
 				markdown = { "prettierd", "markdownlint", stop_after_first = true },
 				lua = { "stylua" },
-				php = { "pint", "pretty-php", "phpcbf", "php-cs-fixer", stop_after_first = true },
+				php = { "pint", "pretty-php", "phpcbf", "php_cs_fixer", stop_after_first = true },
 				sql = { "pg_format", "sqlfmt", stop_after_first = true },
 				yaml = { "yamlfmt" },
 				svelte = { "prettierd", stop_after_first = true },
+				go = { "goimports", "gofumpt" },
 				["*"] = { "injected" },
 			},
 			format_on_save = {
 				timeout_ms = 5000,
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				quiet = false,
-			},
-			format_after_save = {
-				lsp_fallback = true,
-				async = true,
 			},
 		},
 		init = function()
 			vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 		end,
-	},
-	-- Blade syntax highlighting
-	{ "jwalton512/vim-blade" },
-	{
-		-- Add the blade-nav.nvim plugin which provides Goto File capabilities
-		-- for Blade files.
-		"ricardoramirezr/blade-nav.nvim",
-		dependencies = {
-			"hrsh7th/nvim-cmp",
-		},
-		ft = { "blade", "php" }, -- optional, improves startup time
 	},
 }

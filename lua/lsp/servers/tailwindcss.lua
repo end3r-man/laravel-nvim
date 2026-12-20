@@ -18,6 +18,8 @@ return {
 		"javascriptreact",
 		"typescriptreact",
 		"vue",
+		"svelte",
+		"php",
 	},
 	settings = {
 		tailwindCSS = {

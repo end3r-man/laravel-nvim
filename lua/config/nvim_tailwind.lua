@@ -5,6 +5,10 @@ return {
 		build = ":UpdateRemotePlugins",
 		config = function()
 			require("tailwind-tools").setup({
+				server = {
+					-- The tailwindcss server is configured through vim.lsp.config in lsp/init.lua.
+					override = false,
+				},
 				document_color = {
 					enabled = true,
 					kind = "inline",
@@ -31,10 +35,6 @@ return {
 			require("tailwindcss-colorizer-cmp").setup({
 				color_square_width = 2,
 			})
-
-			require("cmp").config.formatting = {
-				format = require("tailwindcss-colorizer-cmp").formatter,
-			}
 		end,
 	},
 }
